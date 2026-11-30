@@ -40,14 +40,18 @@ function Home() {
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <div className="my-8 text-3xl font-bold">記事一覧</div>
+      <div className="my-8 text-2xl font-bold">記事一覧</div>
       {posts.map((post) => (
         <Link
           key={post.id}
           to={`/posts/${post.id}`}
-          className="flex gap-5 text-lg border-b border-gray-300 py-5"
+          className="flex gap-5 border-b border-gray-300 py-5"
         >
-          <img src={post.thumbnailUrl} alt={post.title} className="w-[30%]" />
+          <img
+            src={post.thumbnailUrl}
+            alt={post.title}
+            className="h-36 w-60 shrink-0 object-cover"
+          />
           <div>
             <div className="flex items-center gap-2 text-gray-600">
               {new Date(post.createdAt).toLocaleDateString("ja-JP", {
@@ -58,16 +62,16 @@ function Home() {
               {post.categories.map((category) => (
                 <div
                   key={category}
-                  className="rounded-full bg-gray-200 px-3 py-1"
+                  className="rounded-full bg-gray-200 px-3 py-1.5 text-sm"
                 >
                   {category}
                 </div>
               ))}
             </div>
-            <div className="my-3 text-2xl font-bold">{post.title}</div>
+            <div className="my-3 text-xl font-bold">{post.title}</div>
             <div
               dangerouslySetInnerHTML={{ __html: post.content }}
-              className="line-clamp-2 leading-relaxed text-gray-600"
+              className="line-clamp-2 leading-loose text-gray-600"
             />
           </div>
         </Link>
