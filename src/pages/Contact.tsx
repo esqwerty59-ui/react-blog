@@ -7,6 +7,7 @@ function Contact() {
   const [nameError, setNameError] = useState<string>("");
   const [mailError, setMailError] = useState<string>("");
   const [messageError, setMessageError] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const handleClear = () => {
     setName("");
@@ -52,6 +53,8 @@ function Contact() {
       return;
     }
 
+    setIsSubmitting(true);
+
     try {
       const response = await fetch(
         "https://1hmfpsvto6.execute-api.ap-northeast-1.amazonaws.com/dev/contacts",
@@ -71,6 +74,8 @@ function Contact() {
     } catch (error) {
       console.error(error);
       alert("送信に失敗しました。時間をおいて再度お試しください。");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -89,7 +94,8 @@ function Contact() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 p-4"
+              className="w-full rounded-lg border border-gray-300 p-4 disabled:opacity-50"
+              disabled={isSubmitting}
             />
             {nameError && (
               <p className="mt-1 text-sm text-red-400">{nameError}</p>
@@ -107,7 +113,8 @@ function Contact() {
               type="email"
               value={mail}
               onChange={(e) => setMail(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 p-4"
+              className="w-full rounded-lg border border-gray-300 p-4 disabled:opacity-50"
+              disabled={isSubmitting}
             />
             {mailError && (
               <p className="mt-1 text-sm text-red-400">{mailError}</p>
@@ -125,7 +132,8 @@ function Contact() {
               rows={10}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 p-4"
+              className="w-full rounded-lg border border-gray-300 p-4 disabled:opacity-50"
+              disabled={isSubmitting}
             />
             {messageError && (
               <p className="mt-1 text-sm text-red-400">{messageError}</p>
@@ -136,14 +144,16 @@ function Contact() {
         <div className="flex justify-center gap-4">
           <button
             type="submit"
-            className="rounded-lg bg-gray-800 px-4 py-2 font-bold text-white"
+            className="rounded-lg bg-gray-800 px-4 py-2 font-bold text-white disabled:opacity-50"
+            disabled={isSubmitting}
           >
             送信
           </button>
           <button
             type="button"
             onClick={handleClear}
-            className="rounded-lg bg-gray-200 px-4 py-2 font-bold"
+            className="rounded-lg bg-gray-200 px-4 py-2 font-bold disabled:opacity-50"
+            disabled={isSubmitting}
           >
             クリア
           </button>
